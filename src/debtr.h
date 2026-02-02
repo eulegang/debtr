@@ -49,8 +49,14 @@ public:
   submission nop();
   submission read(int fd, void *buf, size_t len, off_t offset);
   submission write(int fd, void *buf, size_t len, off_t offset);
-  submission fsync(int fd, unsigned flags);
   submission close(int fd);
+
+  submission fsync(int fd, unsigned flags);
+
+  submission socket(int domain, int type, int protocol, unsigned int flags);
+  submission bind(int fd, const struct sockaddr *addr, socklen_t addr_len);
+  submission connect(int fd, const struct sockaddr *addr, socklen_t addr_len);
+  submission listen(int fd, int backlog);
 };
 
 class submission_guard {
@@ -69,6 +75,17 @@ public:
   }
   submission fsync(int fd, unsigned flags) { return _ring.fsync(fd, flags); }
   submission close(int fd) { return _ring.close(fd); }
+
+  submission socket(int domain, int type, int protocol, unsigned int flags) {
+    return _ring.socket(domain, type, protocol, flags);
+  }
+  submission bind(int fd, const struct sockaddr *addr, socklen_t addr_len) {
+    return _ring.bind(fd, addr, addr_len);
+  }
+  submission connect(int fd, const struct sockaddr *addr, socklen_t addr_len) {
+    return _ring.connect(fd, addr, addr_len);
+  }
+  submission listen(int fd, int backlog) { return _ring.listen(fd, backlog); }
 };
 } // namespace debtr
 

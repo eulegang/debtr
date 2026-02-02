@@ -65,3 +65,38 @@ debtr::submission debtr::ring::close(int fd) {
   submission sub(entry);
   return sub;
 }
+
+debtr::submission debtr::ring::socket(int domain, int type, int protocol,
+                                      unsigned int flags) {
+  io_uring_sqe *entry = io_uring_get_sqe(&_ring);
+  if (entry)
+    io_uring_prep_socket(entry, domain, type, protocol, flags);
+  submission sub(entry);
+  return sub;
+}
+
+debtr::submission debtr::ring::bind(int fd, const struct sockaddr *addr,
+                                    socklen_t addr_len) {
+  io_uring_sqe *entry = io_uring_get_sqe(&_ring);
+  if (entry)
+    io_uring_prep_bind(entry, fd, addr, addr_len);
+  submission sub(entry);
+  return sub;
+}
+
+debtr::submission debtr::ring::connect(int fd, const struct sockaddr *addr,
+                                       socklen_t addr_len) {
+  io_uring_sqe *entry = io_uring_get_sqe(&_ring);
+  if (entry)
+    io_uring_prep_connect(entry, fd, addr, addr_len);
+  submission sub(entry);
+  return sub;
+}
+
+debtr::submission debtr::ring::listen(int fd, int backlog) {
+  io_uring_sqe *entry = io_uring_get_sqe(&_ring);
+  if (entry)
+    io_uring_prep_listen(entry, fd, backlog);
+  submission sub(entry);
+  return sub;
+}
