@@ -16,12 +16,14 @@ TEST(Ring, pipe) {
 
   {
     auto comp = ring.wait();
+    comp.check();
     ring.read(pipes[0], buf, 512, -1);
     ring.submit();
   }
 
   {
     auto res = ring.wait();
+    res.check();
   }
 
   EXPECT_STREQ(buf, "hello world");

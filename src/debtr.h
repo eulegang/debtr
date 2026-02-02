@@ -28,6 +28,8 @@ public:
 
   void *data();
   int res();
+  void check();
+  void check(const char *);
 };
 
 class ring {
