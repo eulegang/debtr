@@ -12,4 +12,4 @@ find_package(PkgConfig REQUIRED)
 
 include(cmake/lib.cmake)
 include(cmake/tests.cmake)
-# include(cmake/install.cmake)
+include(cmake/install.cmake)

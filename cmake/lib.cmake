@@ -4,7 +4,7 @@ if(NOT URING_FOUND)
 endif()
 
 file(GLOB LIB_SRC "src/*.cpp")
-add_library(debtr ${LIB_SRC})
+add_library(debtr SHARED ${LIB_SRC})
 include_directories(src/)
 
 target_link_libraries(debtr PRIVATE ${URING_LDFLAGS})
