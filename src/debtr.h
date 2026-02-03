@@ -2,6 +2,7 @@
 #define _DEBTR_H
 
 #include "liburing.h"
+#include <chrono>
 
 namespace debtr {
 class submission {
@@ -43,6 +44,7 @@ public:
   int submit(size_t len);
 
   completion wait();
+  completion wait(std::chrono::milliseconds);
 
   /// Sumissions
 

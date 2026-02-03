@@ -1,5 +1,7 @@
 #include "debtr.h"
+#include <chrono>
 #include <cstring>
+#include <ctime>
 #include <liburing.h>
 #include <system_error>
 
@@ -15,6 +17,22 @@ int debtr::ring::submit(size_t len) {
 debtr::completion debtr::ring::wait() {
   io_uring_cqe *entry;
   int res = io_uring_wait_cqe(&_ring, &entry);
+
+  if (res < 0) {
+    throw std::system_error(-res, std::system_category(), strerror(-res));
+  }
+
+  debtr::completion comp(&_ring, entry);
+  return comp;
+}
+
+debtr::completion debtr::ring::wait(std::chrono::milliseconds msec) {
+  __kernel_timespec ts;
+  ts.tv_sec = msec.count() / 1000;
+  ts.tv_nsec = (msec.count() % 1000) * 1000000;
+
+  io_uring_cqe *entry;
+  int res = io_uring_wait_cqe_timeout(&_ring, &entry, &ts);
 
   if (res < 0) {
     throw std::system_error(-res, std::system_category(), strerror(-res));
