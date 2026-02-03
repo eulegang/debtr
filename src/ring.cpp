@@ -100,3 +100,12 @@ debtr::submission debtr::ring::listen(int fd, int backlog) {
   submission sub(entry);
   return sub;
 }
+
+debtr::submission debtr::ring::accept(int fd, struct sockaddr *addr,
+                                      socklen_t *len, int flags) {
+  io_uring_sqe *entry = io_uring_get_sqe(&_ring);
+  if (entry)
+    io_uring_prep_accept(entry, fd, addr, len, flags);
+  submission sub(entry);
+  return sub;
+}

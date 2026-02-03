@@ -57,6 +57,7 @@ public:
   submission bind(int fd, const struct sockaddr *addr, socklen_t addr_len);
   submission connect(int fd, const struct sockaddr *addr, socklen_t addr_len);
   submission listen(int fd, int backlog);
+  submission accept(int fd, struct sockaddr *addr, socklen_t *len, int flags);
 };
 
 class submission_guard {
@@ -86,6 +87,10 @@ public:
     return _ring.connect(fd, addr, addr_len);
   }
   submission listen(int fd, int backlog) { return _ring.listen(fd, backlog); }
+
+  submission accept(int fd, struct sockaddr *addr, socklen_t *len, int flags) {
+    return _ring.accept(fd, addr, len, flags);
+  }
 };
 } // namespace debtr
 
