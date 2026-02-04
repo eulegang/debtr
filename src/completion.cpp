@@ -19,3 +19,5 @@ void debtr::completion::check(const char *msg) {
     throw std::system_error(-_entry->res, std::system_category(), msg);
   }
 }
+
+debtr::completion::operator bool() { return _entry != NULL; }

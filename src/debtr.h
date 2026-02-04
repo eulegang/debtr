@@ -26,6 +26,7 @@ class completion {
 
 public:
   ~completion();
+  operator bool();
 
   void *data();
   int res();

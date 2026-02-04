@@ -18,6 +18,10 @@ debtr::completion debtr::ring::wait() {
   io_uring_cqe *entry;
   int res = io_uring_wait_cqe(&_ring, &entry);
 
+  if (res == -ETIME || res == -EINTR) {
+    return debtr::completion(&_ring, NULL);
+  }
+
   if (res < 0) {
     throw std::system_error(-res, std::system_category(), strerror(-res));
   }
@@ -33,6 +37,10 @@ debtr::completion debtr::ring::wait(std::chrono::milliseconds msec) {
 
   io_uring_cqe *entry;
   int res = io_uring_wait_cqe_timeout(&_ring, &entry, &ts);
+
+  if (res == -ETIME || res == -EINTR) {
+    return debtr::completion(&_ring, NULL);
+  }
 
   if (res < 0) {
     throw std::system_error(-res, std::system_category(), strerror(-res));
